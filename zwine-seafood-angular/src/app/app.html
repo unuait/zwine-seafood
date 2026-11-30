@@ -113,14 +113,16 @@
         </p>
       </div>
 
-      <form class="contact-form">
+      <form class="contact-form"
+            [formGroup]="contactForm"
+            (ngSubmit)="onSubmit()">
 
         <div>
           <label for="contact-name">VOTRE NOM</label>
           <input
             type="text"
             id="contact-name"
-            name="name"
+            formControlName="name"
             placeholder="Votre nom"
             required
           >
@@ -131,7 +133,7 @@
           <input
             type="email"
             id="contact-email"
-            name="email"
+            formControlName="email"
             placeholder="votre@email.com"
             required
           >
@@ -141,16 +143,25 @@
           <label for="contact-message">VOTRE MESSAGE</label>
           <textarea
             id="contact-message"
-            name="message"
+            formControlName="message"
             rows="3"
             placeholder="Comment pouvons-nous vous aider ?"
             required
           ></textarea>
         </div>
 
-        <button type="button">
-          ENVOYER LE MESSAGE <span>↗</span>
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'ENVOI EN COURS...' : 'ENVOYER LE MESSAGE' }}
+          <span>↗</span>
         </button>
+
+        @if (successMessage) {
+          <p class="form-success">{{ successMessage }}</p>
+        }
+
+        @if (errorMessage) {
+          <p class="form-error">{{ errorMessage }}</p>
+        }
 
       </form>
 

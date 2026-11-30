@@ -1,33 +1,70 @@
 
 package com.zwine.zwine_email;
 
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.google.api.client.auth.oauth2.Credential;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.gmail.Gmail;
+import com.google.api.services.gmail.model.Message;
+
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 @Service
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    private final GoogleOAuthService googleOAuthService;
 
-    public EmailService(JavaMailSender mailSender) {
-        this.mailSender = mailSender;
+    public EmailService(GoogleOAuthService googleOAuthService) {
+        this.googleOAuthService = googleOAuthService;
     }
 
-    public void sendContactEmail(ContactRequest request) {
+    public void sendContactEmail(ContactRequest request) throws IOException {
 
-        SimpleMailMessage mail = new SimpleMailMessage();
+        Credential credential = googleOAuthService.getStoredCredential();
 
-        mail.setTo("zwineseafoodsupplies@gmail.com");
-        mail.setReplyTo(request.email());
-        mail.setSubject("New website message - Zwine Seafood");
+        if (credential == null || credential.getRefreshToken() == null) {
+            throw new IllegalStateException(
+                    "Gmail is not connected. Visit /oauth2/authorize first.");
+        }
 
-        mail.setText(
-                "New contact form submission\n\n" +
-                        "Name: " + request.name() + "\n" +
-                        "Email: " + request.email() + "\n\n" +
-                        "Message:\n" + request.message());
+        Gmail gmail = new Gmail.Builder(
+                new NetHttpTransport(),
+                GsonFactory.getDefaultInstance(),
+                credential)
+                .setApplicationName("Zwine Seafood")
+                .build();
 
-        mailSender.send(mail);
+        String safeReplyTo = request.email()
+                .replace("\r", "")
+                .replace("\n", "");
+
+        String emailContent = "To: zwineseafoodsupplies@gmail.com\r\n" +
+                "From: zwineseafoodsupplies@gmail.com\r\n" +
+                "Reply-To: " + safeReplyTo + "\r\n" +
+                "Subject: New website message - Zwine Seafood\r\n" +
+                "MIME-Version: 1.0\r\n" +
+                "Content-Type: text/plain; charset=UTF-8\r\n" +
+                "\r\n" +
+                "New contact form submission\r\n\r\n" +
+                "Name: " + request.name() + "\r\n" +
+                "Email: " + request.email() + "\r\n\r\n" +
+                "Message:\r\n" + request.message();
+
+        String encodedEmail = Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(
+                        emailContent.getBytes(StandardCharsets.UTF_8));
+
+        Message message = new Message();
+        message.setRaw(encodedEmail);
+
+        gmail.users()
+                .messages()
+                .send("me", message)
+                .execute();
     }
 }

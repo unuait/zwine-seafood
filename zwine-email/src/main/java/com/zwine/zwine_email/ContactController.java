@@ -24,8 +24,13 @@ public class ContactController {
     public ResponseEntity<String> sendMessage(
             @Valid @RequestBody ContactRequest request) {
 
-        emailService.sendContactEmail(request);
+        try {
+            emailService.sendContactEmail(request);
+            return ResponseEntity.ok("Message sent successfully!");
 
-        return ResponseEntity.ok("Message sent successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                    .body("Unable to send your message. Please try again later.");
+        }
     }
 }

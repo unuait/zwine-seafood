@@ -1,13 +1,17 @@
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
+
+  private http = inject(HttpClient);
 
   services = [
     {
@@ -31,5 +35,52 @@ export class App {
       description: 'Du marché jusqu’à nos partenaires.'
     }
   ];
+
+  contactForm = new FormGroup({
+    name: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(100)
+    ]),
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+      Validators.maxLength(254)
+    ]),
+    message: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(5000)
+    ])
+  });
+
+  isSubmitting = false;
+  successMessage = '';
+  errorMessage = '';
+
+  onSubmit(): void {
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
+
+    this.isSubmitting = true;
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.http.post(
+      'http://localhost:8080/api/contact',
+      this.contactForm.getRawValue(),
+      { responseType: 'text' }
+    ).subscribe({
+      next: () => {
+        this.successMessage = 'Votre message a bien été envoyé.';
+        this.contactForm.reset();
+        this.isSubmitting = false;
+      },
+      error: () => {
+        this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
+        this.isSubmitting = false;
+      }
+    });
+  }
 
 }
