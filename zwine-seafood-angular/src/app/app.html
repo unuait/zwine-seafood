@@ -1,0 +1,166 @@
+
+<div class="page">
+
+  <header>
+    <div class="logo">ZWINE<span>SEAFOOD</span></div>
+
+    <nav>
+      <a href="#univers">UNIVERS</a>
+      <a href="#savoir-faire">SAVOIR-FAIRE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <a class="header-cta" href="#contact">
+      CONTACTEZ-NOUS <span>↗</span>
+    </a>
+  </header>
+
+  <main>
+
+    <section class="hero" id="univers">
+
+      <div class="hero-copy">
+        <div class="eyebrow">
+          MARQUE MAROCAINE · PRODUITS DE LA MER
+        </div>
+
+        <h1 class="headline">
+          ON NE FAIT<br>
+          PAS DANS<br>
+          <span class="pink">L'ORDINAIRE.</span>
+        </h1>
+      </div>
+
+      <div class="hero-photo">
+        <img
+          src="/images/zwine-founder.png"
+          alt="Le fondateur de Zwine Seafood dans son usine"
+        >
+      </div>
+
+      <div class="hero-index"></div>
+
+    </section>
+
+    <div class="intro-bar">
+      <span>CASABLANCA, MAROC</span>
+      <span>EXPÉRIENCE · PASSION · AMBITION</span>
+      <span>BIENTÔT EN LIGNE ↗</span>
+    </div>
+
+    <section class="services" id="savoir-faire">
+
+      <div class="services-label">CE QUE NOUS FAISONS</div>
+
+      @for (service of services; track service.number) {
+        <article class="service">
+          <div class="service-number">{{ service.number }}</div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
+      }
+
+    </section>
+
+    <section class="statement" id="ambition">
+
+      <h2>
+        LE MARCHÉ<br>
+        CHANGE.<br>
+        <span>NOUS AUSSI.</span>
+      </h2>
+
+      <div class="statement-right">
+        <p>
+          Nous connaissons le terrain.
+          Nous connaissons les produits.
+          Et nous croyons au potentiel du
+          savoir-faire marocain.
+          <br><br>
+          Zwine Seafood prépare une nouvelle étape.
+        </p>
+
+        <a href="mailto:zwineseafoodsupplies@gmail.com">
+          RESTEZ CONNECTÉS ↗
+        </a>
+      </div>
+
+    </section>
+
+    <section class="bottom">
+      <h3>
+        UNE NOUVELLE PAGE.<br>
+        <span>BIENTÔT.</span>
+      </h3>
+    </section>
+
+    <section class="contact" id="contact">
+
+      <div class="contact-heading">
+        <div class="eyebrow">PARLONS ENSEMBLE · ZWINE SEAFOOD</div>
+
+        <h2>
+          RESTONS<br>
+          EN <span>CONTACT.</span>
+        </h2>
+
+        <p>
+          Une question, une proposition ou bien une opportunité de collaboration ?
+        </p>
+
+        <p style="font-size: 20px; color: #E83E9B;">
+          Écrivez-nous.
+        </p>
+      </div>
+
+      <form class="contact-form">
+
+        <div>
+          <label for="contact-name">VOTRE NOM</label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            placeholder="Votre nom"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="contact-email">VOTRE EMAIL</label>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            placeholder="votre@email.com"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="contact-message">VOTRE MESSAGE</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="3"
+            placeholder="Comment pouvons-nous vous aider ?"
+            required
+          ></textarea>
+        </div>
+
+        <button type="button">
+          ENVOYER LE MESSAGE <span>↗</span>
+        </button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© ZWINE SEAFOOD</span>
+    <span>MADE IN MOROCCO</span>
+  </footer>
+
+</div>
