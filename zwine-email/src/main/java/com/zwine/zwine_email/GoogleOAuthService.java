@@ -23,13 +23,16 @@ public class GoogleOAuthService {
 
     private final GoogleAuthorizationCodeFlow flow;
     private final String redirectUri;
+    private final String refreshToken;
 
     public GoogleOAuthService(
             @Value("${google.oauth.client-id}") String clientId,
             @Value("${google.oauth.client-secret}") String clientSecret,
-            @Value("${google.oauth.redirect-uri}") String redirectUri) throws IOException {
+            @Value("${google.oauth.redirect-uri}") String redirectUri,
+            @Value("${google.oauth.refresh-token:}") String refreshToken) throws IOException {
 
         this.redirectUri = redirectUri;
+        this.refreshToken = refreshToken;
 
         NetHttpTransport transport = new NetHttpTransport();
 
@@ -67,6 +70,14 @@ public class GoogleOAuthService {
     }
 
     public Credential getStoredCredential() throws IOException {
+
+        if (refreshToken != null && !refreshToken.isBlank()) {
+
+            TokenResponse response = new TokenResponse()
+                    .setRefreshToken(refreshToken);
+
+            return flow.createAndStoreCredential(response, "zwine");
+        }
 
         return flow.loadCredential("zwine");
     }
