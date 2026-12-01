@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/contact")
 @CrossOrigin(origins = {
         "http://localhost:4200",
-        "https://zwine-seafood.pages.dev"
+        "https://zwine-seafood.pages.dev",
+        "https://www.zwineseafood.com"
 })
 public class ContactController {
 
