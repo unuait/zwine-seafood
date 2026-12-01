@@ -67,7 +67,7 @@ export class App {
     this.errorMessage = '';
 
     this.http.post(
-      'http://localhost:8080/api/contact',
+      'https://zwine-seafood-api.onrender.com/api/contact',
       this.contactForm.getRawValue(),
       { responseType: 'text' }
     ).subscribe({
