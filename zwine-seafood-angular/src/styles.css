@@ -828,3 +828,113 @@ footer {
     padding: 22px 5%;
   }
 }
+
+/* SOCIAL SECTION */
+
+.social-section {
+  background: var(--blue);
+  padding: 45px 4.3% 55px;
+  color: white;
+}
+
+.social-heading {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.social-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(65px, 11vw, 145px);
+  line-height: .9;
+  letter-spacing: -2px;
+  margin: 45px 0 35px;
+  color: white;
+}
+
+.social-section h2 span {
+  color: var(--pink);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.social-card {
+  min-height: 175px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.social-card:hover {
+  transform: translateY(-6px);
+}
+
+.social-card.instagram,
+.social-card.facebook {
+  background: var(--pink);
+  color: white;
+}
+
+.social-card.tiktok,
+.social-card.youtube {
+  background: var(--black);
+  color: white;
+}
+
+.social-short {
+  font-family: 'Anton', sans-serif;
+  font-size: 45px;
+  line-height: 1;
+}
+
+.social-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+}
+
+.social-handle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .social-section {
+    padding: 35px 5% 40px;
+  }
+
+  .social-section h2 {
+    font-size: 17vw;
+    margin: 35px 0 25px;
+  }
+
+  .social-card {
+    min-height: 145px;
+    padding: 15px;
+  }
+
+  .social-short {
+    font-size: 38px;
+  }
+
+  .social-name {
+    font-size: 19px;
+  }
+}
+
