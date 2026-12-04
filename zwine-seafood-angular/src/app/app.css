@@ -1,0 +1,336 @@
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+  /* HEADER */
+
+  header {
+    height: 65px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  /* HERO */
+
+  .hero {
+    min-height: 760px;
+    display: block;
+    position: relative;
+    padding: 35px 0 0;
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 3;
+    padding: 0 5%;
+  }
+
+  .headline {
+    font-size: clamp(66px, 12vw, 105px);
+    line-height: .82;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    top: 245px;
+    left: 5%;
+    width: 190px;
+  }
+
+  .hero-photo {
+    position: absolute;
+    width: 100%;
+    height: 75%;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 2;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  /* SERVICES */
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .services-label {
+    display: none;
+  }
+
+  .service {
+    min-width: 0;
+    padding: 25px 15px;
+    border-bottom: 1px solid #333;
+    overflow-wrap: anywhere;
+  }
+
+  .service h3 {
+    font-size: clamp(17px, 4.7vw, 22px);
+    overflow-wrap: anywhere;
+  }
+
+  .service p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* STATEMENT */
+
+  .statement {
+    grid-template-columns: 1fr;
+  }
+
+  /* CONTACT */
+
+  .contact {
+    grid-template-columns: 1fr;
+    padding: 60px 5%;
+    gap: 45px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(65px, 12vw, 95px);
+  }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+  /* HEADER */
+
+  header {
+    width: 100%;
+    height: 72px;
+    padding: 0 5%;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: clamp(13px, 3.7vw, 16px);
+    letter-spacing: -1px;
+    flex-shrink: 1;
+  }
+
+  .header-cta {
+    font-size: clamp(8px, 2.4vw, 10px);
+    padding: 0 9px;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+
+  /* HERO — FULL PHOTO WITH HEADLINE OVERLAY */
+
+  .hero {
+    position: relative;
+    display: block;
+    height: 680px;
+    min-height: 600px;
+    padding: 0;
+    overflow: hidden;
+    background: #080808;
+  }
+
+  /* FULL-WIDTH PHOTO */
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  /* DARK GRADIENT */
+
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      transparent 35%,
+      rgba(0, 0, 0, 0.15) 55%,
+      rgba(0, 0, 0, 0.82) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* HEADLINE — BOTTOM LEFT */
+
+  .hero-copy {
+    position: absolute;
+    z-index: 3;
+    left: 5%;
+    bottom: 38px;
+    width: 90%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hero-copy .eyebrow {
+    display: none;
+  }
+
+  .headline {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 13.5vw, 65px);
+    line-height: .84;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+    position: relative;
+    z-index: 3;
+    color: #fff;
+  }
+
+  .headline .pink {
+    color: #E83E9B;
+  }
+
+  .hero-index {
+    display: none;
+  }
+
+
+  /* INTRO BAR */
+
+
+/* INTRO BAR — MOBILE */
+
+.intro-bar {
+  grid-template-columns: 1fr;
+}
+
+.intro-item {
+  min-height: 110px;
+  padding: 25px 6%;
+  border-right: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .35);
+}
+
+.intro-item:last-child {
+  width: 100%;
+  background: #E83E9B;
+}
+
+.intro-item:last-child .intro-label {
+  color: #fff;
+}
+
+.intro-label {
+  font-size: clamp(28px, 8vw, 36px);
+  line-height: .95;
+}
+
+  /* SERVICES */
+
+  .service {
+    padding: 22px 12px;
+  }
+
+  .service-number {
+    font-size: 30px;
+  }
+
+  .service h3 {
+    font-size: clamp(27px, 4.5vw, 20px);
+    line-height: 1.1;
+  }
+
+  .service p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+
+  /* STATEMENT */
+
+  .statement {
+    padding: 50px 6%;
+  }
+
+  .statement h2 {
+    font-size: clamp(70px, 15vw, 400px);
+  }
+
+  .statement-right {
+    padding: 10px 0;
+  }
+
+  .statement-right p {
+    font-size: 15px;
+  }
+
+  .statement-right a {
+    font-size: 12px;
+  }
+
+
+  /* BOTTOM */
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 60px 5%;
+  }
+
+  .bottom h3 {
+    font-size: clamp(42px, 10vw, 65px);
+    line-height: .9;
+  }
+
+
+  /* CONTACT */
+
+  .contact-heading h1 {
+    font-size: clamp(58px, 20vw, 75px);
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;;
+  }
+
+  .contact-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .contact-form label {
+    font-size: 12px;
+  }
+
+
+  /* FOOTER */
+
+  footer {
+    font-size: 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
