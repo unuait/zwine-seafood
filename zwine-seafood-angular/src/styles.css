@@ -375,32 +375,34 @@ nav a {
   border-top: 1px solid #333;
   display: grid;
   grid-template-columns: 55% 45%;
-  gap: 35px;
+  gap: 10px;
 }
 
 .contact-heading .eyebrow {
   color: var(--pink);
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .contact-heading h2 {
   font-family: 'Anton', sans-serif;
-  font-size: clamp(65px, 9vw, 120px);
+  font-size: clamp(70px, 9vw, 120px);
   line-height: .85;
   letter-spacing: -1px;
 }
 
 .contact-heading h2 span {
   color: var(--pink);
+  
 }
 
 .contact-heading p {
-  max-width: 330px;
-  margin-top: 30px;
+  max-width: 600px;
+  margin-top: 15px;
   color: #aaa;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 17px;
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
   line-height: 1.7;
+  
 }
 
 .contact-form {
@@ -414,7 +416,7 @@ nav a {
   display: block;
   color: #aaa;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 17px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 1px;
   margin-bottom: 20px;
@@ -426,10 +428,11 @@ nav a {
   padding: 14px 0;
   background: transparent;
   border: none;
-  border-bottom: 1px solid #555;
+  border-top: 10px solid #3e3d3d;
+  border-bottom: 5px solid #434343;
   color: white;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 20px;
   outline: none;
   resize: vertical;
 }
@@ -451,7 +454,7 @@ nav a {
   background: var(--pink);
   color: var(--black);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
   margin-top: 5px;
@@ -745,13 +748,13 @@ footer {
   }
 
   .service h3 {
-    font-size: clamp(16px, 4.5vw, 20px);
+    font-size: clamp(25px, 4.5vw, 20px);
     line-height: 1.1;
     overflow-wrap: anywhere;
   }
 
   .service p {
-    font-size: 12px;
+    font-size: 17px;
     line-height: 1.7;
   }
 
@@ -760,11 +763,13 @@ footer {
   .statement {
     grid-template-columns: 1fr;
     padding: 50px 6%;
-    gap: 20px;
+    gap: 30px;
+    font-size:1000ox;
   }
 
   .statement h2 {
-    font-size: clamp(55px, 15vw, 65px);
+    font-size: clamp(90px, 15vw, 65px);
+    text-align:center;
   }
 
   .statement-right {
@@ -772,7 +777,7 @@ footer {
   }
 
   .statement-right p {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
   }
 
@@ -790,12 +795,12 @@ footer {
   }
 
   .bottom h3 {
-    font-size: clamp(42px, 10vw, 65px);
+    font-size: clamp(100px, 20vw, 100px);
     line-height: .9;
   }
 
   .bottom-label {
-    text-align: left;
+    text-align: center;
   }
 
   /* CONTACT */
@@ -807,16 +812,16 @@ footer {
   }
 
   .contact-heading h2 {
-    font-size: clamp(58px, 13vw, 75px);
+    font-size: clamp(80px, 13vw, 75px);
   }
 
   .contact-heading p {
-    font-size: 13px;
+    font-size: 20px;
     line-height: 1.7;
   }
 
   .contact-form label {
-    font-size: 12px;
+    font-size: 20px;
   }
 
   /* FOOTER */
@@ -1161,11 +1166,12 @@ header {
   .hero::before {
     content: "ZWINE SEAFOOD";
     position: absolute;
-    top: 18px;
+    top: 30px;
     left: 18px;
     z-index: 10;
     font-family: 'Anton', sans-serif;
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: 600 ;
     color: var(--pink);
     line-height: 1;
   }
@@ -1182,69 +1188,82 @@ header {
   .mobile-menu {
     display: block;
     position: absolute;
-    top: 18px;
+    top: 30px;
     right: 18px;
     z-index: 20;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'Anton', sans-serif;
+    width: 120px;
   }
 
   .mobile-menu summary {
     list-style: none;
     cursor: pointer;
-    background: var(--pink);
-    color: white;
-    padding: 10px 14px;
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    background: white;
+    color: var(--blue);
+    padding: 7px 40px;
+    font-size: 17px;
+    font-weight: 600 ;
+    display: block;
   }
 
   .mobile-menu summary::-webkit-details-marker {
     display: none;
   }
 
-  .mobile-menu summary span {
-    font-size: 16px;
-  }
-
-  .mobile-menu[open] summary span {
-    transform: rotate(45deg);
-  }
-
   .mobile-menu-dropdown {
     position: absolute;
-    top: calc(100% + 5px);
+    top: 100%;
     right: 0;
-    width: 190px;
+    width: 120px;
     background: var(--blue);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+     padding: 10px 20px;
+
+    /* Slide animation */
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      max-height 0.3s ease,
+      opacity 0.25s ease,
+      transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .mobile-menu[open] .mobile-menu-dropdown {
+    max-height: 200px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .mobile-menu-dropdown a {
-    color: white;
+    color:var(--pink);;
     text-decoration: none;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-family: 'Anton', sans-serif;
+    font-size: 15px;
     font-weight: 700;
-    padding: 15px;
+    padding: 2px;
     border-bottom: 1px solid rgba(255,255,255,0.2);
   }
 
   .mobile-menu-dropdown a:hover {
-    background: var(--white);
+    background: white;
   }
+}
+.bottom {
+  padding: 80px 4.3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  width: 100%;
+  font-size: 60px;
 }
 
 
-@media (max-width: 500px) {
-
-  .contact-form input,
-  .contact-form textarea,
-  .contact-form select {
-    font-size: 16px !important;
-  }
-
-}
