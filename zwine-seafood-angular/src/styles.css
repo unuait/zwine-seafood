@@ -1010,3 +1010,140 @@ footer {
     overflow-wrap: anywhere;
   }
 }
+/* SOCIAL SECTION */
+
+.social-section {
+  background: var(--blue);
+  color: white;
+  padding: 45px 4.3% 55px;
+}
+
+.social-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.social-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(65px, 11vw, 145px);
+  line-height: 0.9;
+  letter-spacing: -2px;
+  margin: 45px 0 35px;
+  color: white;
+}
+
+.social-section h2 span {
+  color: var(--pink);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.social-card {
+  min-width: 0;
+  min-height: 185px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.25s ease;
+}
+
+.social-card.instagram,
+.social-card.facebook {
+  background: var(--pink);
+}
+
+.social-card.tiktok,
+.social-card.youtube {
+  background: var(--black);
+}
+
+.social-card:hover {
+  transform: translateY(-6px);
+}
+
+.social-icon {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.social-name {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(18px, 2vw, 27px);
+  line-height: 1;
+  margin-top: 22px;
+}
+
+.social-handle {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+  .social-section {
+    padding: 35px 5% 40px;
+  }
+
+  .social-heading {
+    font-size: 9px;
+  }
+
+  .social-section h2 {
+    font-size: 17vw;
+    margin: 35px 0 25px;
+    letter-spacing: -1px;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .social-card {
+    min-height: 150px;
+    padding: 15px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .social-name {
+    font-size: 19px;
+    margin-top: 18px;
+  }
+
+  .social-handle {
+    font-size: 9px;
+  }
+}
