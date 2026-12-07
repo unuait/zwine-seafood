@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
         "https://zwine-seafood.pages.dev",
         "https://www.zwineseafood.com",
         "https://zwineseafood.com"
+
 })
 public class ContactController {
 
