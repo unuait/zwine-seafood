@@ -871,6 +871,189 @@ footer {
    SOCIAL SECTION
 ========================================= */
 
+/* =========================================
+   SOCIAL SECTION
+========================================= */
+
+.social-section {
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  padding: 65px 5%;
+  text-align: center;
+}
+
+/* TOP LABELS */
+
+.social-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: white;
+}
+
+/* MAIN TITLE */
+
+.social-section h2 {
+  width: 100%;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(65px, 11vw, 145px);
+  line-height: .9;
+  letter-spacing: -2px;
+  margin: 45px auto 40px;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.social-section h2 span {
+  color: var(--pink);
+}
+
+/* SOCIAL CARDS GRID */
+
+.social-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+/* INDIVIDUAL CARDS */
+
+.social-card {
+  min-width: 0;
+  min-height: 185px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.social-card:hover {
+  transform: translateY(-6px);
+  filter: brightness(1.08);
+}
+
+.social-card.instagram,
+.social-card.facebook {
+  background: var(--pink);
+  color: white;
+}
+
+.social-card.tiktok,
+.social-card.youtube {
+  background: var(--black);
+  color: white;
+}
+
+.social-short {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.social-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.social-handle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+/* =========================================
+   SOCIAL — TABLET
+========================================= */
+
+@media (min-width: 501px) and (max-width: 850px) {
+
+  .social-section {
+    padding: 55px 5%;
+  }
+
+  .social-section h2 {
+    font-size: clamp(65px, 12vw, 100px);
+    margin: 38px auto 30px;
+  }
+
+  .social-grid {
+    max-width: 650px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .social-card {
+    min-height: 165px;
+  }
+}
+
+/* =========================================
+   SOCIAL — MOBILE
+========================================= */
+
+@media (max-width: 500px) {
+
+  .social-section {
+    padding: 45px 5% 40px;
+  }
+
+  .social-heading {
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .social-section h2 {
+    font-size: clamp(54px, 15vw, 75px);
+    line-height: .9;
+    letter-spacing: -1px;
+    margin: 35px auto 28px;
+  }
+
+  .social-grid {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .social-card {
+    min-height: 145px;
+    padding: 14px;
+  }
+
+  .social-short {
+    font-size: 38px;
+  }
+
+  .social-name {
+    font-size: 19px;
+  }
+
+  .social-handle {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+}
+/* SOCIAL SECTION */
+
 .social-section {
   background: var(--blue);
   color: white;
@@ -889,13 +1072,11 @@ footer {
 
 .social-section h2 {
   font-family: 'Anton', sans-serif;
-  font-size: clamp(90px, 11vw, 145px);
+  font-size: clamp(65px, 11vw, 145px);
   line-height: 0.9;
   letter-spacing: -2px;
   margin: 45px 0 35px;
   color: white;
-  text-align: center;
-
 }
 
 .social-section h2 span {
@@ -983,6 +1164,7 @@ footer {
     font-size: 17vw;
     margin: 35px 0 25px;
     letter-spacing: -1px;
+    text-align: center;
   }
 
   .social-grid {
