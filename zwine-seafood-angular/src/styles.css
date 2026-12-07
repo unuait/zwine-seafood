@@ -369,6 +369,7 @@ nav a {
   font-family: 'Anton', sans-serif;
   font-size: clamp(35px, 5vw, 65px);
   line-height: .9;
+  text-align: center;
 }
 
 .bottom h3 span {
@@ -744,7 +745,11 @@ footer {
   }
 
   .intro-label {
-    font-size: clamp(25px, 7vw, 34px);
+    font-size: clamp(35px, 5vw, 65px);
+  }
+
+  .intro-label.child {
+    font-size: clamp(200px, 5vw, 200px);
   }
 
   /* SERVICES */
