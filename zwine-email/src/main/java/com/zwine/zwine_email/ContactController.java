@@ -14,7 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin(origins = {
         "http://localhost:4200",
         "https://zwine-seafood.pages.dev",
-        "https://www.zwineseafood.com"
+        "https://www.zwineseafood.com",
+        "https://zwineseafood.com"
 })
 public class ContactController {
 
