@@ -889,11 +889,13 @@ footer {
 
 .social-section h2 {
   font-family: 'Anton', sans-serif;
-  font-size: clamp(65px, 11vw, 145px);
+  font-size: clamp(90px, 11vw, 145px);
   line-height: 0.9;
   letter-spacing: -2px;
   margin: 45px 0 35px;
   color: white;
+  text-align: center;
+
 }
 
 .social-section h2 span {
