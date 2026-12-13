@@ -143,3 +143,26 @@
     display: none !important;
   }
 }
+
+.form-error {
+  color: #E83E9B;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.form-success {
+  color: #7CDA9B;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+  border-bottom-color: #E83E9B;
+}
+

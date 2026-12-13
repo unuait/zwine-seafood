@@ -18,14 +18,15 @@
   <main>
 
     <section class="hero" id="univers">
-        <details class="mobile-menu">
-  <summary>MENU</summary>
+      <details class="mobile-menu">
+        <summary>MENU</summary>
 
-  <div class="mobile-menu-dropdown">
-    <a href="#savoir-faire">SAVOIR-FAIRE</a>
-    <a href="#contact">CONTACT</a>
-  </div>
-</details>
+        <div class="mobile-menu-dropdown">
+          <a href="#savoir-faire">SAVOIR-FAIRE</a>
+          <a href="#contact">CONTACT</a>
+        </div>
+      </details>
+
       <div class="hero-copy">
         <div class="eyebrow">
           MARQUE MAROCAINE · PRODUITS DE LA MER
@@ -46,23 +47,22 @@
       </div>
 
       <div class="hero-index"></div>
-
     </section>
 
-<div class="intro-bar">
+    <div class="intro-bar">
 
-  <div class="intro-item">
-    <span class="intro-label">EXPÉRIENCE · PASSION · AMBITION</span>
-  </div>
+      <div class="intro-item">
+        <span class="intro-label">EXPÉRIENCE · PASSION · AMBITION</span>
+      </div>
 
-<div class="intro-item">
-  <h3 class="coming-soon">
-    BIENTÔT<br>
-    <span>EN LIGNE.</span>
-  </h3>
-</div>
+      <div class="intro-item">
+        <h3 class="coming-soon">
+          BIENTÔT<br>
+          <span>EN LIGNE.</span>
+        </h3>
+      </div>
 
-</div>
+    </div>
 
     <section class="services" id="savoir-faire">
 
@@ -96,9 +96,7 @@
           Zwine Seafood prépare une nouvelle étape.
         </p>
 
-        <a href="#contact">
-          RESTEZ CONNECTÉS
-        </a>
+        <a href="#contact">RESTEZ CONNECTÉS</a>
       </div>
 
     </section>
@@ -129,41 +127,94 @@
         </p>
       </div>
 
-      <form class="contact-form"
-            [formGroup]="contactForm"
-            (ngSubmit)="onSubmit()">
+      <form
+        class="contact-form"
+        [formGroup]="contactForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
 
-        <div>
+        <!-- NOM -->
+        <div class="form-field">
           <label for="contact-name">VOTRE NOM</label>
+
           <input
             type="text"
             id="contact-name"
             formControlName="name"
             placeholder="Votre nom"
-            required
+            autocomplete="name"
+            maxlength="100"
+            [attr.aria-invalid]="contactForm.controls.name.invalid && contactForm.controls.name.touched"
           >
+
+          @if (contactForm.controls.name.touched && contactForm.controls.name.errors) {
+            <p class="form-error">
+              @if (contactForm.controls.name.hasError('required')) {
+                Le nom est obligatoire.
+              } @else if (contactForm.controls.name.hasError('pattern')) {
+                Veuillez saisir un nom valide.
+              } @else if (contactForm.controls.name.hasError('maxlength')) {
+                Le nom ne doit pas dépasser 100 caractères.
+              }
+            </p>
+          }
         </div>
 
-        <div>
-          <label for="contact-email">VOTRE EMAIL</label>
-          <input
-            type="email"
-            id="contact-email"
-            formControlName="email"
-            placeholder="votre@email.com"
-            required
-          >
-        </div>
 
-        <div>
+<!-- EMAIL -->
+<div class="form-field">
+  <label for="contact-email">VOTRE EMAIL</label>
+
+  <input
+    type="email"
+    id="contact-email"
+    formControlName="email"
+    placeholder="nom@domaine.com"
+    autocomplete="email"
+    maxlength="254"
+    [attr.aria-invalid]="contactForm.controls.email.invalid && contactForm.controls.email.touched"
+    aria-describedby="email-error"
+  >
+
+  @if (contactForm.controls.email.touched && contactForm.controls.email.errors) {
+    <p class="form-error" id="email-error">
+      @if (contactForm.controls.email.hasError('required')) {
+        L’adresse e-mail est obligatoire.
+      } @else if (contactForm.controls.email.hasError('email')) {
+        Format invalide. Exemple : nom@domaine.com.
+      } @else if (contactForm.controls.email.hasError('maxlength')) {
+        L’adresse e-mail ne doit pas dépasser 254 caractères.
+      }
+    </p>
+  }
+</div>
+
+
+        <!-- MESSAGE -->
+        <div class="form-field">
           <label for="contact-message">VOTRE MESSAGE</label>
+
           <textarea
             id="contact-message"
             formControlName="message"
             rows="3"
             placeholder="Comment pouvons-nous vous aider ?"
-            required
+            maxlength="5000"
+            [attr.aria-invalid]="contactForm.controls.message.invalid && contactForm.controls.message.touched"
           ></textarea>
+
+          @if (contactForm.controls.message.touched && contactForm.controls.message.errors) {
+            <p class="form-error">
+              @if (contactForm.controls.message.hasError('required')) {
+                Le message est obligatoire.
+              } @else if (contactForm.controls.message.hasError('pattern')) {
+                Veuillez saisir votre message.
+              } @else if (contactForm.controls.message.hasError('maxlength')) {
+                Votre message ne doit pas dépasser 5 000 caractères.
+              }
+            </p>
+          }
         </div>
 
         <button type="submit" [disabled]="isSubmitting">
@@ -185,93 +236,78 @@
 
   </main>
 
-  
-<footer class="footer">
+  <footer class="footer">
 
-<div class="social-section">
+    <div class="social-section">
 
-  <div class="social-heading">
-    <span>RESTONS CONNECTÉS</span>
-    <span>ZWINE SEAFOOD ©</span>
-  </div>
-
-  <h2>SUIVEZ-NOUS<span>.</span></h2>
-
-  <div class="social-grid">
-
-    <a
-      class="social-card instagram"
-      href="https://www.instagram.com/zwineseafood/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Suivez Zwine Seafood sur Instagram"
-    >
-      <img
-        class="social-icon"
-        src="/socials/instagram.svg"
-        alt="Instagram"
-      >
-      <div>
-        <span class="social-name">INSTAGRAM</span>
-        <span class="social-handle">@zwineseafood</span>
+      <div class="social-heading">
+        <span>RESTONS CONNECTÉS</span>
+        <span>ZWINE SEAFOOD ©</span>
       </div>
-    </a>
 
-    <a
-      class="social-card facebook"
-      href="https://www.facebook.com/ZwineSeafood/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Suivez Zwine Seafood sur Facebook"
-    >
-      <img
-        class="social-icon"
-        src="/socials/facebook.svg"
-        alt="Facebook"
-      >
-      <div>
-        <span class="social-name">FACEBOOK</span>
-        <span class="social-handle">Zwine Seafood</span>
+      <h2>SUIVEZ-NOUS<span>.</span></h2>
+
+      <div class="social-grid">
+
+        <a
+          class="social-card instagram"
+          href="https://www.instagram.com/zwineseafood/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Suivez Zwine Seafood sur Instagram"
+        >
+          <img class="social-icon" src="/socials/instagram.svg" alt="Instagram">
+          <div>
+            <span class="social-name">INSTAGRAM</span>
+            <span class="social-handle">@zwineseafood</span>
+          </div>
+        </a>
+
+        <a
+          class="social-card facebook"
+          href="https://www.facebook.com/ZwineSeafood/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Suivez Zwine Seafood sur Facebook"
+        >
+          <img class="social-icon" src="/socials/facebook.svg" alt="Facebook">
+          <div>
+            <span class="social-name">FACEBOOK</span>
+            <span class="social-handle">Zwine Seafood</span>
+          </div>
+        </a>
+
+        <a
+          class="social-card tiktok"
+          href="https://www.tiktok.com/@zwineseafood"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Suivez Zwine Seafood sur TikTok"
+        >
+          <img class="social-icon" src="/socials/tiktok.svg" alt="TikTok">
+          <div>
+            <span class="social-name">TIKTOK</span>
+            <span class="social-handle">@zwineseafood</span>
+          </div>
+        </a>
+
+        <a
+          class="social-card youtube"
+          href="https://www.youtube.com/@ZwineSeafood"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Suivez Zwine Seafood sur YouTube"
+        >
+          <img class="social-icon" src="/socials/youtube.svg" alt="YouTube">
+          <div>
+            <span class="social-name">YOUTUBE</span>
+            <span class="social-handle">@ZwineSeafood</span>
+          </div>
+        </a>
+
       </div>
-    </a>
+    </div>
 
-    <a
-      class="social-card tiktok"
-      href="https://www.tiktok.com/@zwineseafood"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Suivez Zwine Seafood sur TikTok"
-    >
-      <img
-        class="social-icon"
-        src="/socials/tiktok.svg"
-        alt="TikTok"
-      >
-      <div>
-        <span class="social-name">TIKTOK</span>
-        <span class="social-handle">@zwineseafood</span>
-      </div>
-    </a>
+  </footer>
 
-    <a
-      class="social-card youtube"
-      href="https://www.youtube.com/@ZwineSeafood"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Suivez Zwine Seafood sur YouTube"
-    >
-      <img
-        class="social-icon"
-        src="/socials/youtube.svg"
-        alt="YouTube"
-      >
-      <div>
-        <span class="social-name">YOUTUBE</span>
-        <span class="social-handle">@ZwineSeafood</span>
-      </div>
-    </a>
-
-  </div>
 </div>
-
-</footer>

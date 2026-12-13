@@ -41,11 +41,11 @@ export class App {
       Validators.required,
       Validators.maxLength(100)
     ]),
-    email: new FormControl('', [
-      Validators.required,
-      Validators.email,
-      Validators.maxLength(254)
-    ]),
+  email: new FormControl('', [
+  Validators.required,
+  Validators.email,
+  Validators.maxLength(254)
+]),
     message: new FormControl('', [
       Validators.required,
       Validators.maxLength(5000)

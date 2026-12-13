@@ -1298,3 +1298,8 @@ footer {
     background: white;
   }
 }
+@media (min-width: 501px) {
+  .header-cta {
+    display: none;
+  }
+}
