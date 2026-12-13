@@ -40,7 +40,21 @@ public class EmailService {
                                         "Gmail is not connected. Visit /oauth2/authorize first.");
                 }
 
-                // Step 2: Configure HTTP timeouts
+                // Step 2: Explicitly refresh Google's access token
+                long refreshStart = System.currentTimeMillis();
+
+                System.out.println("[CONTACT] Refreshing Google access token...");
+
+                boolean refreshed = credential.refreshToken();
+
+                if (!refreshed) {
+                        throw new IOException("Google access token refresh failed.");
+                }
+
+                System.out.println("[CONTACT] Google access token refreshed in "
+                                + (System.currentTimeMillis() - refreshStart) + " ms");
+
+                // Step 3: Configure Gmail HTTP timeouts
                 HttpRequestInitializer requestInitializer = requestToSend -> {
                         credential.initialize(requestToSend);
                         requestToSend.setConnectTimeout(15_000);
@@ -48,7 +62,7 @@ public class EmailService {
                         requestToSend.setNumberOfRetries(0);
                 };
 
-                // Step 3: Initialize Gmail client
+                // Step 4: Initialize Gmail client
                 Gmail gmail = new Gmail.Builder(
                                 new NetHttpTransport(),
                                 GsonFactory.getDefaultInstance(),
@@ -56,7 +70,7 @@ public class EmailService {
                                 .setApplicationName("Zwine Seafood")
                                 .build();
 
-                // Step 4: Prepare email content
+                // Step 5: Prepare email content
                 String safeReplyTo = request.email()
                                 .replace("\r", "")
                                 .replace("\n", "");
@@ -75,26 +89,35 @@ public class EmailService {
 
                 String encodedEmail = Base64.getUrlEncoder()
                                 .withoutPadding()
-                                .encodeToString(
-                                                emailContent.getBytes(StandardCharsets.UTF_8));
+                                .encodeToString(emailContent.getBytes(StandardCharsets.UTF_8));
 
                 Message message = new Message();
                 message.setRaw(encodedEmail);
 
-                // Step 5: Send email through Gmail API
+                // Step 6: Send email through Gmail API
                 long sendStart = System.currentTimeMillis();
 
-                System.out.println("[CONTACT] Starting Gmail API request");
+                System.out.println("[CONTACT] Starting Gmail API request...");
+                System.out.println("[CONTACT] Executing Gmail send request...");
 
-                gmail.users()
-                                .messages()
-                                .send("me", message)
-                                .execute();
+                try {
+                        gmail.users()
+                                        .messages()
+                                        .send("me", message)
+                                        .execute();
 
-                System.out.println("[CONTACT] Gmail API completed in "
-                                + (System.currentTimeMillis() - sendStart) + " ms");
+                        System.out.println("[CONTACT] Gmail API completed in "
+                                        + (System.currentTimeMillis() - sendStart) + " ms");
 
-                System.out.println("[CONTACT] Total process time: "
-                                + (System.currentTimeMillis() - start) + " ms");
+                        System.out.println("[CONTACT] Total process time: "
+                                        + (System.currentTimeMillis() - start) + " ms");
+
+                } catch (IOException e) {
+                        System.err.println("[CONTACT ERROR] Gmail API failed after "
+                                        + (System.currentTimeMillis() - sendStart) + " ms");
+
+                        e.printStackTrace();
+                        throw e;
+                }
         }
 }

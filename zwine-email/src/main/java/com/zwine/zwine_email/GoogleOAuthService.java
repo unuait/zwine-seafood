@@ -1,6 +1,7 @@
 
 package com.zwine.zwine_email;
 
+import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.auth.oauth2.Credential;
 import com.google.api.client.auth.oauth2.TokenResponse;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
@@ -38,6 +39,11 @@ public class GoogleOAuthService {
 
         Files.createDirectories(Path.of("tokens"));
 
+        HttpRequestInitializer oauthRequestInitializer = request -> {
+            request.setConnectTimeout(15_000);
+            request.setReadTimeout(30_000);
+        };
+
         flow = new GoogleAuthorizationCodeFlow.Builder(
                 transport,
                 GsonFactory.getDefaultInstance(),
@@ -47,6 +53,7 @@ public class GoogleOAuthService {
                 .setDataStoreFactory(
                         new FileDataStoreFactory(new File("tokens")))
                 .setAccessType("offline")
+                .setRequestInitializer(oauthRequestInitializer)
                 .build();
     }
 

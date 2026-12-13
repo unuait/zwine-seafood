@@ -35,6 +35,9 @@ public class ContactController {
             return ResponseEntity.ok("Message sent successfully!");
 
         } catch (Exception e) {
+            System.err.println("[CONTACT ERROR] Email sending failed:");
+            e.printStackTrace();
+
             return ResponseEntity.internalServerError()
                     .body("Unable to send your message. Please try again later.");
         }
